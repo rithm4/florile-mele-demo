@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ana & Mihai — Flori după nuntă · Florile Mele</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@300..500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="demo-note" hidden>Exemplu de pagină. Așa o văd invitații voștri. <a href="index.html#nunti">Înapoi la Florile Mele</a></p>
+<script>if(/[?&]exemplu(=|&|$)/.test(location.search))document.querySelector('.demo-note').hidden=false</script>
+<div class="page">
+<nav class="nav" aria-label="Meniu">
+  <a class="logo" href="index.html" aria-label="Florile Mele"><img src="img/logo-full.png" alt="Florile Mele, creații de autor"></a>
+  <a class="l" href="#buchete">Buchete</a>
+  <a class="l" href="#cadou">Cum dăruiești</a>
+  <a class="cta" href="#cadou">Dăruiește flori</a>
+  <span class="icons">
+    <a href="tel:+37369539316" aria-label="Telefon"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+  </span>
+</nav>
+
+<header class="hero hero-n">
+  <div class="hero-l">
+    <img class="bg" src="img/p-189.jpg" alt="" width="1440" height="1440" fetchpriority="high">
+    <h1 class="title"><span class="a">Ana</span><span class="b"><i>&amp;</i> Mihai</span></h1>
+    <div class="stem" aria-hidden="true"></div>
+    <p class="caption">Se căsătoresc pe 14 iunie 2027. În loc de un buchet care se ofilește în câteva zile, dăruiește-le o săptămână cu flori acasă. Sau mai multe.</p>
+    <div class="progress"><b>18</b><span>săptămâni dăruite</span></div>
+  </div>
+</header>
+
+<section class="panel" id="buchete">
+  <div class="wrap split">
+    <div class="cards">
+      <article class="card" data-price="450"><img src="img/card-delicat-t.jpg" alt="Buchet Delicat: trandafiri de grădină roz, în vază mică" width="450" height="608"><div class="info"><div><h3>Delicat</h3><p class="p">450 lei · o săptămână</p></div><div class="stepper"><button aria-label="Mai puțin">−</button><output>0</output><button aria-label="Mai mult">+</button></div></div></article>
+      <article class="card" data-price="650"><img src="img/card-clasic-t.jpg" alt="Buchet Clasic: dalii, lisianthus și eucalipt, în vas de ceramică" width="450" height="608"><div class="info"><div><h3>Clasic</h3><p class="p">650 lei · o săptămână</p></div><div class="stepper"><button aria-label="Mai puțin">−</button><output>0</output><button aria-label="Mai mult">+</button></div></div></article>
+      <article class="card" data-price="900"><img src="img/card-generos-t2.jpg" alt="Buchet Generos: buchet mare, legat de mână, în roșu și roz" width="450" height="608"><div class="info"><div><h3>Generos</h3><p class="p">900 lei · o săptămână</p></div><div class="stepper"><button aria-label="Mai puțin">−</button><output>0</output><button aria-label="Mai mult">+</button></div></div></article>
+    </div>
+    <div class="side">
+      <h2>Alege un <i>buchet.</i></h2>
+      <p>Fiecare buchet e o săptămână cu flori pentru Ana și Mihai. Tu alegi, noi ne ocupăm de rest: îl aranjăm și îl ducem acasă la ei.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cadou"><div class="wrap">
+  <div class="sec-h"><h2>Câteva cuvinte <i>pentru miri</i></h2><p>Mesajul tău ajunge la ei scris pe un bilețel, împreună cu buchetul.</p></div>
+  <form class="form" onsubmit="event.preventDefault()">
+    <div class="f"><label for="n">Numele tău</label><input id="n" autocomplete="name"></div>
+    <div class="f"><label for="p">Telefon</label><input id="p" type="tel" autocomplete="tel" placeholder="069 123 456"></div>
+    <div class="f full"><label for="m">Mesaj pentru miri (opțional)</label><textarea id="m"></textarea></div>
+    <div class="sum">
+      <div><small id="weeks">Alege cel puțin un buchet</small><b id="total">0 lei</b></div>
+      <button class="btn" id="go" disabled>Rezervă cadoul</button>
+    </div>
+  </form>
+</div></section>
+<footer><img class="flogo" src="img/logo-full.png" alt="Florile Mele, creații de autor"><div class="wrap"><span>Florile Mele · 069 539 316 · str. Uzinelor 5, Chișinău</span><span>După rezervare îți spunem cum se face plata. Ne auzim de bine!</span></div></footer>
+<script>
+const cards=[...document.querySelectorAll('.card')];
+function upd(){let t=0,w=0;cards.forEach(c=>{const q=+c.querySelector('output').value;c.classList.toggle('on',q>0);t+=q*c.dataset.price;w+=q});
+document.getElementById('total').textContent=String(t).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' lei';
+document.getElementById('weeks').textContent=w?(w===1?'1 săptămână de flori':w+' săptămâni de flori'):'Alege cel puțin un buchet';
+document.getElementById('go').disabled=!w}
+cards.forEach(c=>{const o=c.querySelector('output');const[m,p]=c.querySelectorAll('button');
+m.onclick=()=>{o.value=Math.max(0,+o.value-1);upd()};p.onclick=()=>{o.value=Math.min(20,+o.value+1);upd()}});
+</script>
+</div>
+</body>
+</html>
