@@ -23,11 +23,20 @@
   </div>
   <nav class="tabs" aria-label="Panou" id="tabs"></nav>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden><span></span><button type="button" hidden>Anulează</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span></span><button type="button" hidden>Am greșit</button></div>
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-t">
   <h2 id="sheet-t"></h2>
   <p id="sheet-p"></p>
-  <div class="sheet-a"><button type="button" class="btn" id="sheet-ok"></button><button type="button" class="btn ghost" id="sheet-no">Renunță</button></div>
+  <div class="sheet-a"><button type="button" class="btn" id="sheet-ok"></button><button type="button" class="btn ghost" id="sheet-no">Înapoi</button></div>
+</dialog>
+<dialog class="sheet" id="mv" aria-labelledby="mv-t">
+  <h2 id="mv-t">Pe ce zi mutăm livrarea?</h2>
+  <p id="mv-p"></p>
+  <div class="cal-h"><h3 id="mv-h"></h3><span>zile cu livrări</span></div>
+  <div class="cal" id="mv-g" role="group" aria-labelledby="mv-h"></div>
+  <label class="other" for="mv-o">Altă dată<input type="date" id="mv-o"></label>
+  <p class="small" id="mv-n" role="status"></p>
+  <div class="sheet-a"><button type="button" class="btn" id="mv-ok"></button><button type="button" class="btn ghost" id="mv-no">Înapoi</button></div>
 </dialog>
 <script src="admin.js"></script>
 </body>
